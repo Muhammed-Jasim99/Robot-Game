@@ -6,12 +6,16 @@ public class Test : MonoBehaviour
     private InputSystem_Actions playerInput;
     Rigidbody rb;
     public float moveSpeed = 5f;
+
+    [Header("Shooting Settings")]
+    [SerializeField] private GameObject bullet;
+    [SerializeField] private Vector3 offset;
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         playerInput = new InputSystem_Actions();
-
         playerInput.Player.Jump.performed += OnJump;
+        playerInput.Player.Attack.performed += OnAttack;
     }
 
     private void OnEnable()
@@ -23,6 +27,7 @@ public class Test : MonoBehaviour
         playerInput.Disable();
 
         playerInput.Player.Jump.performed -= OnJump;
+        playerInput.Player.Attack.performed -= OnAttack;
     }
     private void Update()
     {
@@ -36,5 +41,17 @@ public class Test : MonoBehaviour
     {
         Debug.Log("Jump button was pressed!");
         rb.AddForce(0, 500, 0);
+    }
+    private void OnAttack(InputAction.CallbackContext context)
+    {
+        Debug.Log("Attack button was pressed!");
+        Instantiate(bullet, transform.position + offset, Quaternion.identity);
+    }
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.CompareTag("Enemy"))
+        {
+            Debug.Log("Damage");
+        }
     }
 }
