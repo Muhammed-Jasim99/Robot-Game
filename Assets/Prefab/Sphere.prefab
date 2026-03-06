@@ -127,6 +127,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 40
   lifetime: 1
+  particleExplosion: {fileID: 4991882935408830908, guid: 1c60abdb1d959e74bac49f2083b1ee90, type: 3}
 --- !u!54 &6712985155692043083
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -16,6 +16,7 @@ public class Test : MonoBehaviour
         playerInput = new InputSystem_Actions();
         playerInput.Player.Jump.performed += OnJump;
         playerInput.Player.Attack.performed += OnAttack;
+        playerInput.Player.Pause.performed += OnPause;
     }
 
     private void OnEnable()
@@ -28,6 +29,7 @@ public class Test : MonoBehaviour
 
         playerInput.Player.Jump.performed -= OnJump;
         playerInput.Player.Attack.performed -= OnAttack;
+        playerInput.Player.Pause.performed -= OnPause;
     }
     private void Update()
     {
@@ -46,6 +48,11 @@ public class Test : MonoBehaviour
     {
         Debug.Log("Attack button was pressed!");
         Instantiate(bullet, transform.position + offset, Quaternion.identity);
+    }
+    private void OnPause(InputAction.CallbackContext context)
+    {
+        ScoreManager.Instance.PauseMenu();
+
     }
     private void OnCollisionEnter(Collision collision)
     {

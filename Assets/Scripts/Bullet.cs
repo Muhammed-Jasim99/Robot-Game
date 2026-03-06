@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -5,6 +6,7 @@ public class Bullet : MonoBehaviour
     [Header("Bullet Settings")]
     public float speed = 40f;
     public float lifetime = 5f;
+    public ParticleSystem particleExplosion;
 
     private Rigidbody rb;
 
@@ -22,11 +24,24 @@ public class Bullet : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        
+       
+        ContactPoint contact = collision.contacts[0];
+        Quaternion rotation = Quaternion.LookRotation(contact.normal);
+        ParticleSystem instance = Instantiate(particleExplosion,contact.point,rotation);
+
         if(collision.gameObject.CompareTag("Enemy"))
         {
             ScoreManager.Instance.updateScore();
             Destroy(collision.gameObject);
+            var main = instance.main;
+            main.startColor = Color.red;
         }
+
+
+        
+        float totalDuration = instance.main.duration + instance.main.startLifetime.constantMax;
+        Destroy(instance.gameObject, totalDuration);
         Destroy(gameObject); 
         
     }
