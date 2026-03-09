@@ -4,7 +4,7 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     [Header("Bullet Settings")]
-    public float speed = 40f;
+    
     public float lifetime = 5f;
     public ParticleSystem particleExplosion;
 
@@ -17,7 +17,7 @@ public class Bullet : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rb.linearVelocity = transform.forward * speed;
+        rb.linearVelocity = transform.forward * ScoreManager.Instance.GetBulletSpeed();
 
         Destroy(gameObject,lifetime);
     }

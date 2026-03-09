@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Enemy
   - Destroy
+  - Health
+  - Speed
+  - Reload
   layers:
   - Default
   - TransparentFX

@@ -24,9 +24,10 @@ public class Enemy : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Player"))
         {
-            ScoreManager.Instance.updatePlayerHealth(damage);
+            ScoreManager.Instance.updatePlayerHealth(damage ,false);
             FindFirstObjectByType<CameraShake>().TriggerShake(0.3f, 0.2f);
             Destroy(gameObject);
         }
+
     }
 }

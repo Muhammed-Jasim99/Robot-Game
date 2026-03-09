@@ -14,6 +14,8 @@ public class ScoreManager : MonoBehaviour
     private bool isPaused = false;
     [SerializeField] GameObject pauseMenu;
     [SerializeField] GameObject gameoverMenu;
+    [SerializeField] Test player;
+    [SerializeField] float bulletSpeed = 40f;
 
     private void Awake()
     {
@@ -39,14 +41,34 @@ public class ScoreManager : MonoBehaviour
             GameOver();
         }
     }
-    public void updatePlayerHealth(int damage)
+    public void updatePlayerHealth(int damage, bool restore)
     {
-        playerHealth -= damage;
-        if (playerHealth <= 0)
+        if (restore)
         {
-            GameOver();
+            playerHealth = 100;
         }
+        else
+        {
+            playerHealth -= damage;
+            if (playerHealth <= 0)
+            {
+                GameOver();
+            }
+        }
+       
         healthtext.text = playerHealth.ToString();
+    }
+    public void updateSpeed()
+    {
+        player.moveSpeed += 2;
+    }
+    public float GetBulletSpeed()
+    {
+        return bulletSpeed;
+    }
+    public void updateBulletSpeed()
+    {
+        bulletSpeed += 10;
     }
     private void GameOver()
     {
